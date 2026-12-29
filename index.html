@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ぺけ猫｜PRISM 配信アバター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ui masthead">
+    <div class="brand"><span class="mark">✦</span><span>ぺけ猫</span></div>
+    <span class="edition">PRISM AVATAR</span>
+  </header>
+  <main class="layout">
+    <section class="frame" aria-label="ぺけ猫の動作プレビュー">
+      <canvas id="avatar"></canvas>
+      <div class="ui frame-label"><span class="live-dot"></span> LIVE PREVIEW</div>
+    </section>
+    <section class="ui controls">
+      <p class="eyebrow">配信アバター</p>
+      <h1>ぺけ猫！</h1>
+      <p class="intro">声に合わせて口が動き、瞬きと呼吸、アホ毛の揺れが続きます。</p>
+      <div class="panel">
+        <h2>マイク</h2>
+        <button id="mic" class="primary">マイクを開始</button>
+        <div class="meter"><div id="level"></div></div>
+        <p id="status" class="muted" role="status">マイク停止中</p>
+        <label for="threshold">口パクの反応しきい値 <span id="thresholdValue"></span></label>
+        <input id="threshold" type="range" min=".002" max=".08" step=".001" value=".012">
+      </div>
+      <div class="panel">
+        <h2>表情</h2>
+        <div class="buttons" id="emotions">
+          <button data-emotion="normal">1 通常</button>
+          <button data-emotion="happy">2 喜び</button>
+          <button data-emotion="surprise">3 驚き</button>
+          <button data-emotion="sad">4 悲しみ</button>
+          <button data-emotion="angry">5 怒り</button>
+        </div>
+        <div class="buttons tests">
+          <button id="blink">瞬きテスト</button>
+          <button id="talk">押して口パク</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>配信で使う</h2>
+        <p>PRISM モバイル用の透過 PNG と、PC 用動作版をダウンロードできます。</p>
+        <div class="buttons links">
+          <a class="primary" href="pekeneko-prism-kit.zip" download>配信キット ZIP</a>
+          <a href="?stage=1" target="_blank" rel="noopener">表示専用ページ</a>
+          <a href="preview.mp4">動画プレビュー</a>
+        </div>
+        <details>
+          <summary>PRISM の設定</summary>
+          <p>モバイルでは ZIP を展開し、VTuber → 2D Avatar の Source に各表情の4枚を登録します。</p>
+          <p>PC のブラウザーソースには、このページの URL に <code>?stage=1</code> を付けた表示専用ページを指定できます。サイズの目安は 900 × 1184 です。</p>
+          <p>ブラウザーソースのマイク許可やページ間の連携は環境に依存します。同じブラウザー内では操作画面から表示専用ページを操作できます。PC で確実に音声連動を使う場合は ZIP 内のローカル動作版を使ってください。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="ui">ぺけ猫 · 2D PNG / Browser Avatar</footer>
+  <script src="app.js"></script>
+</body>
+</html>
