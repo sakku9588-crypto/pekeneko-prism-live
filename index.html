@@ -21,6 +21,11 @@
       <h1>ぺけ猫！</h1>
       <p class="intro">声に合わせて口が動き、瞬きと呼吸、アホ毛の揺れが続きます。</p>
       <div class="panel">
+        <h2>iPad の PRISM で口パク</h2>
+        <p>PRISM の「2D Avatar」に4枚の透過 PNG を登録します。</p>
+        <div class="buttons links"><a class="primary" href="ipad.html">iPad 用の画像と設定手順</a></div>
+      </div>
+      <div class="panel">
         <h2>マイク</h2>
         <button id="mic" class="primary">マイクを開始</button>
         <div class="meter"><div id="level"></div></div>
@@ -37,24 +42,21 @@
           <button data-emotion="sad">4 悲しみ</button>
           <button data-emotion="angry">5 怒り</button>
         </div>
-        <div class="buttons tests">
-          <button id="blink">瞬きテスト</button>
-          <button id="talk">押して口パク</button>
-        </div>
+        <div class="buttons tests"><button id="blink">瞬きテスト</button><button id="talk">押して口パク</button></div>
       </div>
       <div class="panel">
         <h2>配信で使う</h2>
         <p>PRISM モバイル用の透過 PNG と、PC 用動作版をダウンロードできます。</p>
         <div class="buttons links">
           <a class="primary" href="pekeneko-prism-kit.zip" download>配信キット ZIP</a>
-          <a href="?stage=1" target="_blank" rel="noopener">表示専用ページ</a>
+          <a href="?stage=1" target="_blank" rel="noopener">Web 表示専用ページ</a>
           <a href="preview.mp4">動画プレビュー</a>
         </div>
         <details>
           <summary>PRISM の設定</summary>
           <p>モバイルでは ZIP を展開し、VTuber → 2D Avatar の Source に各表情の4枚を登録します。</p>
-          <p>PC のブラウザーソースには、このページの URL に <code>?stage=1</code> を付けた表示専用ページを指定できます。サイズの目安は 900 × 1184 です。</p>
-          <p>ブラウザーソースのマイク許可やページ間の連携は環境に依存します。同じブラウザー内では操作画面から表示専用ページを操作できます。PC で確実に音声連動を使う場合は ZIP 内のローカル動作版を使ってください。</p>
+          <p>PC のブラウザーソースには、このページの URL に <code>?stage=1</code> を付けた表示専用ページを指定できます。サイズの目安は 900 × 1184 です。PRISM のマイク音声は Web ページに自動で渡りません。iPad では 2D Avatar を使ってください。</p>
+          <p>ブラウザーソースのマイク許可やページ間の連携は環境に依存します。同じブラウザー内では操作画面から表示専用ページを操作できます。PC で音声連動を使う場合は ZIP 内のローカル動作版も利用できます。</p>
         </details>
       </div>
     </section>
