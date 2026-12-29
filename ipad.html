@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ぺけ猫｜iPad 用 PRISM 設定</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#1c1723;color:#f9eee6;font:16px/1.65 system-ui,"Yu Gothic",sans-serif}
+    main{max-width:850px;margin:auto;padding:22px}a{color:#ffc08c}h1{font-size:clamp(28px,5vw,44px);margin:12px 0 4px;color:#ffe0c5}h2{font-size:21px;margin:0 0 10px}
+    section{background:#2a2331;border:1px solid #4d4052;border-radius:16px;padding:18px;margin:16px 0}
+    p{margin:6px 0}ol,ul{padding-left:1.5em;margin:8px 0}li{margin:8px 0}
+    select{font:inherit;background:#382d3d;color:#fff1e7;border:1px solid #785d72;border-radius:8px;padding:8px 12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+    figure{margin:0;border:1px solid #58465a;border-radius:12px;overflow:hidden}
+    figure a{display:block;background-color:#3b3242;background-image:linear-gradient(45deg,#45394c 25%,transparent 25%),linear-gradient(-45deg,#45394c 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#45394c 75%),linear-gradient(-45deg,transparent 75%,#45394c 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
+    img{display:block;width:100%;height:auto}figcaption{padding:9px 12px;font-size:14px;color:#ffdbbf}
+    .note{color:#cfbdcb;font-size:14px}.accent{color:#ffbd85;font-weight:700}
+  </style>
+</head>
+<body><main>
+  <a href="index.html">← ぺけ猫ホーム</a>
+  <h1>iPad で口パク</h1>
+  <p class="note">PRISM Live Studio の 2D Avatar に画像を登録します。</p>
+  <section>
+    <h2>1. 画像を保存</h2>
+    <p>表情を選び、4枚をそれぞれタップして開きます。Safari で画像を長押しし、「写真に保存」を選んでください。</p>
+    <label for="emotion">表情 </label>
+    <select id="emotion">
+      <option value="normal">通常</option><option value="happy">喜び</option>
+      <option value="surprise">驚き</option><option value="sad">悲しみ</option><option value="angry">怒り</option>
+    </select>
+    <div class="grid" id="cards"></div>
+    <p class="note">最初は「通常」の4枚だけで口パクを試せます。画像は透過 PNG です。</p>
+  </section>
+  <section>
+    <h2>2. PRISM に登録</h2>
+    <ol>
+      <li>PRISM の <span class="accent">VTuber → 2D Avatar</span> を開きます。</li>
+      <li>アバター追加から <span class="accent">Source</span> を開き、上の4枚を同じ目・口の状態に登録します。</li>
+      <li>Preview で口開き画像と口閉じ画像が切り替わるか確認します。</li>
+      <li>左側の音量バーで声への反応を調整し、普段の声で話して試します。</li>
+      <li>ほかの表情は Emotion から追加し、同じように4枚ずつ登録します。</li>
+    </ol>
+  </section>
+  <section>
+    <h2>3. 反応しないとき</h2>
+    <ul>
+      <li>iPad の「設定 → プライバシーとセキュリティ → マイク」で PRISM の許可を確認します。</li>
+      <li>PRISM のマイクがミュートになっていないか確認します。</li>
+      <li>口開きの枠に口開き PNG が入っているか確認します。音量バーを少しずつ動かして試します。</li>
+      <li>画面配信の場合は、iPad の画面収録開始時にもマイクをオンにします。</li>
+    </ul>
+    <p class="note">GitHub Pages の Web 表示専用ページを PRISM の Web ソースに追加しても、PRISM のマイク音声は自動で渡りません。iPad では上の PNG を 2D Avatar に登録してください。</p>
+  </section>
+  <p class="note"><a href="https://guide.prismlive.com/mobile/guides/vtuber/adopting-png-tuber">PRISM 公式 PNG Tuber ガイド</a> · <a href="https://support.apple.com/ja-jp/102213">Apple のマイク確認手順</a></p>
+</main>
+<script>
+  const states=[
+    [0,0,'目開き・口閉じ'],[0,1,'目開き・口開き'],
+    [1,0,'目閉じ・口閉じ'],[1,1,'目閉じ・口開き']
+  ];
+  const select=document.getElementById('emotion'),cards=document.getElementById('cards');
+  function render(){
+    cards.replaceChildren();
+    for(const [b,t,label] of states){
+      const file=select.value+'-'+b+'-'+t+'.png';
+      const figure=document.createElement('figure'),link=document.createElement('a');
+      link.href=file;link.target='_blank';link.rel='noopener';
+      const img=document.createElement('img');img.src=file;img.alt=label;
+      link.append(img);const caption=document.createElement('figcaption');caption.textContent=label+'　画像を開く';
+      figure.append(link,caption);cards.append(figure);
+    }
+  }
+  select.addEventListener('change',render);render();
+</script>
+</body>
+</html>
